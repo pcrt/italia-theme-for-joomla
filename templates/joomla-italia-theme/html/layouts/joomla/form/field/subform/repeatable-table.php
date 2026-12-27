@@ -75,7 +75,8 @@ if (!empty($groupByFieldset)) {
     // Label will not be shown for sections layout, so reset the margin left
     Factory::getApplication()
         ->getDocument()
-        ->addStyleDeclaration('.subform-table-sublayout-section .controls { margin-left: 0px }');
+        ->getWebAssetManager()
+        ->addInlineStyle('.subform-table-sublayout-section .controls { margin-left: 0px }');
 }
 ?>
 

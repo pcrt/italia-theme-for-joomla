@@ -18,7 +18,7 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\Component\Tags\Site\Helper\RouteHelper;
 
 /** @var Joomla\CMS\WebAsset\WebAssetManager $wa */
-$wa = $this->document->getWebAssetManager();
+$wa = $this->getDocument()->getWebAssetManager();
 $wa->useScript('com_tags.tag-default');
 
 // Get the user object.
@@ -43,7 +43,7 @@ $baseImagePath = Uri::root(false) . "media/templates/site/joomla-italia-theme/im
                 foreach ($this->items as $m => $item_tag) :
 
                     $db2 = Factory::getContainer()->get('DatabaseDriver');
-                    $query2 = $db2->getQuery(true);
+                    $query2 = $db2->createQuery();
                     $query2->select($db2->quoteName(array('tagmap.content_item_id', 'tagmap.tag_id', 'tags.title')))
                     ->from($db2->quoteName('#__contentitem_tag_map', "tagmap"))
                     ->leftJoin($db2->quoteName("#__content", "content") . ' ON ' . $db2->quoteName("tagmap.content_item_id") . " = " . $db2->quoteName("content.id"))

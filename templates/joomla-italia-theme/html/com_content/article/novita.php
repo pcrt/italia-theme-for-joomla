@@ -218,7 +218,7 @@ $baseImagePath = Uri::root(false) . "media/templates/site/joomla-italia-theme/im
                                 <?php echo $this->loadTemplate('links'); ?>
                             <?php endif; ?>
                             <?php // Optional teaser intro text for guests ?>
-                        <?php elseif ($params->get('show_noauth') == true && $user->get('guest')) : ?>
+                        <?php elseif ($params->get('show_noauth') == true && $user->guest) : ?>
                             <?php echo LayoutHelper::render('joomla.content.intro_image', $this->item); ?>
                             <?php echo HTMLHelper::_('content.prepare', $this->item->introtext); ?>
                             <?php // Optional link to let them register to see the whole article. ?>

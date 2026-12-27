@@ -14,7 +14,7 @@
 defined('_JEXEC') or die;
 
 $db    = \Joomla\CMS\Factory::getContainer()->get('DatabaseDriver');
-$query = $db->getQuery(true);
+$query = $db->createQuery();
 
 $query->select($db->quoteName(array('title', 'id', 'language')))
     ->from($db->quoteName('#__categories'))

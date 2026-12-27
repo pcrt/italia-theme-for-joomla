@@ -63,7 +63,7 @@ $langs  = [$app->getLanguage()->getTag(), '*'];
 $db = Factory::getContainer()->get('DatabaseDriver');
 
 // Titoli/lingua delle categorie (servono anche per le colonne vuote).
-$query = $db->getQuery(true)
+$query = $db->createQuery()
     ->select($db->quoteName(['id', 'title', 'language']))
     ->from($db->quoteName('#__categories'))
     ->whereIn($db->quoteName('id'), $catIds);
@@ -81,7 +81,7 @@ foreach ($catIds as $cid) {
     // Ultimi articoli pubblicati e visibili di questa categoria, il piu recente per
     // primo. Ne prendo fino a $total: se le altre colonne sono vuote, questa da
     // sola puo doverli mostrare tutti.
-    $query = $db->getQuery(true)
+    $query = $db->createQuery()
         ->select($db->quoteName(['a.id', 'a.title', 'a.alias', 'a.introtext', 'a.catid', 'a.language', 'a.publish_up']))
         ->from($db->quoteName('#__content', 'a'))
         ->where($db->quoteName('a.catid') . ' = :cid')
@@ -94,7 +94,8 @@ foreach ($catIds as $cid) {
         ->bind(':cid', $cid, ParameterType::INTEGER)
         ->bind(':now1', $now)
         ->bind(':now2', $now);
-    $db->setQuery($query, 0, $total);
+    $query->setLimit($total);
+    $db->setQuery($query);
     $rows = $db->loadObjectList();
 
     $items = [];

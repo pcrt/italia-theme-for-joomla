@@ -31,10 +31,14 @@ return new class () implements ServiceProviderInterface {
         $container->set(
             PluginInterface::class,
             function (Container $container) {
-                $plugin = new SingleEdit(
-                    $container->get(DispatcherInterface::class),
-                    (array) PluginHelper::getPlugin('system', 'singleedit')
-                );
+                $config = (array) PluginHelper::getPlugin('system', 'singleedit');
+
+                // Da Joomla 5.3 il costruttore dei plugin riceve solo la configurazione: il
+                // dispatcher lo assegna Joomla, e passarglielo e' una forma deprecata che la 7.0
+                // non accetta. Fino alla 5.2 invece e' obbligatorio.
+                $plugin = version_compare(JVERSION, '5.3.0', '>=')
+                    ? new SingleEdit($config)
+                    : new SingleEdit($container->get(DispatcherInterface::class), $config);
                 $plugin->setApplication(Factory::getApplication());
 
                 return $plugin;

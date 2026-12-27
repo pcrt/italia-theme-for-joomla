@@ -20,10 +20,19 @@ $baseImagePath = Uri::root(false) . "media/templates/site/joomla-italia-theme/im
 $lang = $app->getLanguage();
 $lang->load('com_finder', JPATH_SITE);
 
+// Campi nascosti del modulo di ricerca. Da Joomla 5.4 li da' il metodo non statico
+// dell'helper del modulo; quello statico e' deprecato e la 7.0 lo toglie. Sulle versioni
+// precedenti alla 5.4 c'e' solo quello statico.
+if (method_exists(FinderHelper::class, 'getHiddenFields')) {
+    $campiNascosti = $app->bootModule('mod_finder', 'site')->getHelper('FinderHelper')->getHiddenFields($route);
+} else {
+    $campiNascosti = FinderHelper::getGetFields($route, (int) $params->get('set_itemid', 0));
+}
+
 echo '<div class="it-search-wrapper mod-finder_nolightbox">';
 
 
-$input = '<input type="text" name="q" id="mod-finder-searchword' . $module->id . '" class="p-3 shadow-4 js-finder-search-query form-control" value="' . htmlspecialchars($app->input->get('q', '', 'string'), ENT_COMPAT, 'UTF-8') . '"'
+$input = '<input type="text" name="q" id="mod-finder-searchword' . $module->id . '" class="p-3 shadow-4 js-finder-search-query form-control" value="' . htmlspecialchars($app->getInput()->get('q', '', 'string'), ENT_COMPAT, 'UTF-8') . '"'
 	. ' placeholder="Cerca nel sito..." aria-label="Cerca nel sito" />';
 
 $showLabel  = $params->get('show_label', 1);
@@ -83,7 +92,7 @@ $wa->useScript('com_finder.finder');
 			<?php echo HTMLHelper::_('filter.select', $query, $params); ?>
 		</div>
 	<?php endif; ?>
-	<?php echo FinderHelper::getGetFields($route, (int) $params->get('set_itemid', 0)); ?>
+	<?php echo $campiNascosti; ?>
 </form>
 <a class="pe-0 pe-md-5 d-lg-none d-block search-link rounded-icon" aria-label="Cerca nel sito" href="#" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#searchmodal<?php echo $module->id; ?>">
 	<svg class="icon">
@@ -122,7 +131,7 @@ $wa->useScript('com_finder.finder');
 				<?php echo HTMLHelper::_('filter.select', $query, $params); ?>
 			</div>
 		<?php endif; ?>
-		<?php echo FinderHelper::getGetFields($route, (int) $params->get('set_itemid', 0)); ?>
+		<?php echo $campiNascosti; ?>
 		</form>
       </div>
       <div class="modal-footer"></div>

@@ -52,7 +52,7 @@ endswitch;
 
 $db    = Factory::getContainer()->get('DatabaseDriver');
 $value = (array) $value;
-$query = $db->getQuery(true);
+$query = $db->createQuery();
 $sql   = $fieldParams->get('query', '');
 
 $bindNames = $query->bindArray($value, ParameterType::STRING);
@@ -84,7 +84,7 @@ foreach ($items as $item) {
 
     /*
     $db2 = Factory::getContainer()->get('DatabaseDriver');
-    $query2 = $db2->getQuery(true);
+    $query2 = $db2->createQuery();
     $query2->select($db2->quoteName(array('content.title', 'introtext', 'fulltext', 'catid', 'categories.parent_id', 'categories.level', 'fields_cat.field_id', 'fields.id', 'fields.label')))
     ->from($db2->quoteName('#__content', "content"))
     ->leftJoin($db2->quoteName("#__categories", "categories") . ' ON ' . $db2->quoteName("content.catid") . " = " . $db2->quoteName("categories.id"))
@@ -102,7 +102,7 @@ foreach ($items as $item) {
         echo '<p>'.$item2->label.'</p>';
 
         $db3 = Factory::getContainer()->get('DatabaseDriver');
-        $query3 = $db3->getQuery(true);
+        $query3 = $db3->createQuery();
         $query3->select($db3->quoteName(array('value')))
         ->from($db3->quoteName('#__fields_values', "campi"))
         ->where($db3->quoteName('campi.field_id') . ' = '. $item2->id)
@@ -123,7 +123,7 @@ foreach ($items as $item) {
 
 
 $db2 = Factory::getContainer()->get('DatabaseDriver');
-$query2 = $db2->getQuery(true);
+$query2 = $db2->createQuery();
 $query2->select($db2->quoteName(array('content.id', 'content.title', 'content.introtext', 'content.fulltext', 'content.catid', 'content.alias', 'content.language', 'categories.parent_id', 'categories.level')))
 ->from($db2->quoteName('#__content', "content"))
 ->leftJoin($db2->quoteName("#__categories", "categories") . ' ON ' . $db2->quoteName("content.catid") . " = " . $db2->quoteName("categories.id"))

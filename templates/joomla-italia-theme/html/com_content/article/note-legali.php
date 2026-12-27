@@ -194,14 +194,26 @@ $baseImagePath = Uri::root(false) . "media/templates/site/joomla-italia-theme/im
                         if ($this->item->title === 'Licenza dei contenuti'){
                             $descrizione = $this->item->text;
                             $dom = new DOMDocument('1.0','UTF-8');
-                            $dom->loadHTML(mb_convert_encoding($descrizione, 'HTML-ENTITIES', "UTF-8"));
-                            //$dom->loadHTML(mb_convert_encoding($descrizione, 'HTML-ENTITIES', "UTF-8"), LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+                            // Caratteri non ASCII in entita' numeriche, perche' DOMDocument li legga bene.
+                            // Prima lo faceva mb_convert_encoding(..., 'HTML-ENTITIES'), deprecata da PHP 8.2:
+                            // con gli errori a schermo stampava un avviso dentro la pagina.
+                            $dom->loadHTML(mb_encode_numericentity($descrizione, [0x80, 0x10FFFF, 0, 0x1FFFFF], 'UTF-8'));
                             $xpath = new DOMXPath($dom);
                             $tags = $xpath->evaluate("//p");
                             foreach ($tags as $tag) {   
                                 $tag->setAttribute("data-element", "legal-notes-body");
                             }
-                            $descrizione = $dom->saveHTML();
+                            // Si stampa solo il contenuto. saveHTML() dell'intero documento metteva dentro
+                            // la pagina un secondo <!DOCTYPE>, <html> e <body>: markup non valido.
+                            $corpo       = $dom->getElementsByTagName('body')->item(0);
+                            $descrizione = '';
+
+                            if ($corpo) {
+                                foreach ($corpo->childNodes as $nodo) {
+                                    $descrizione .= $dom->saveHTML($nodo);
+                                }
+                            }
+
                             echo $descrizione;
                         }else{
                             echo $this->item->text;
@@ -228,7 +240,7 @@ $baseImagePath = Uri::root(false) . "media/templates/site/joomla-italia-theme/im
                             <?php echo $this->loadTemplate('links'); ?>
                         <?php endif; ?>
                         <?php // Optional teaser intro text for guests ?>
-                    <?php elseif ($params->get('show_noauth') == true && $user->get('guest')) : ?>
+                    <?php elseif ($params->get('show_noauth') == true && $user->guest) : ?>
                         <?php echo LayoutHelper::render('joomla.content.intro_image', $this->item); ?>
                         <?php echo HTMLHelper::_('content.prepare', $this->item->introtext); ?>
                         <?php // Optional link to let them register to see the whole article. ?>

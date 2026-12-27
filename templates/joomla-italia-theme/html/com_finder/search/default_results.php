@@ -49,8 +49,8 @@ use Joomla\CMS\Uri\Uri;
 <?php // Activate the highlighter if enabled. ?>
 <?php if (!empty($this->query->highlight) && $this->params->get('highlight_terms', 1)) : ?>
     <?php
-        $this->document->getWebAssetManager()->useScript('highlight');
-        $this->document->addScriptOptions(
+        $this->getDocument()->getWebAssetManager()->useScript('highlight');
+        $this->getDocument()->addScriptOptions(
             'highlight',
             [[
                     'class'      => 'js-highlight',
