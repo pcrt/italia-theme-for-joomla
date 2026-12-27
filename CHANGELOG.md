@@ -24,6 +24,49 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/).
 
 ---
 
+## [2.1.1] — 2026-12-27
+
+Release di manutenzione: toglie dal tema le chiamate che Joomla 7 non avrà più e un avviso
+di PHP. Le pagine non cambiano. Su una copia del sito dimostrativo, confrontando ogni
+pagina con la 2.1.0: con Joomla 6.2.0 sono identiche 336 pagine su 340, con Joomla 5.4.10
+372 su 377; quelle diverse sono le pagine delle note legali, corrette qui sotto. Identiche
+anche le 62 pagine aperte con ogni modello di articolo, categoria e tag.
+
+### Corretto
+- **Note legali, articolo «Licenza dei contenuti»** (`article/note-legali.php`):
+  - con PHP 8.2 o successivi e gli errori a schermo, in mezzo alla pagina compariva
+    l'avviso «Deprecated: mb_convert_encoding(): Handling HTML entities via mbstring is
+    deprecated»;
+  - il testo veniva stampato con un secondo `<!DOCTYPE>`, `<html>` e `<body>` dentro la
+    pagina. Ora si stampa solo il contenuto, con `data-element="legal-notes-body"` sui
+    paragrafi come prima.
+
+### Modificato — chiamate che Joomla 7 toglie
+- Query: `getQuery(true)` → `createQuery()` (8 punti in 5 file); nelle ultime notizie
+  della home `setQuery($query, 0, n)` → `setLimit()`.
+- Override delle viste: `$this->document` → `$this->getDocument()` (18 punti in 16 file).
+- Modelli di articolo: `$user->get('guest')` → `$user->guest` (12 file).
+- `$app->input` → `$app->getInput()` (4 punti).
+- Pagine di categoria (7 file): gli eventi dei plugin dei contenuti si lanciano con il
+  dispatcher e gli eventi tipizzati, come fa il core da Joomla 6, al posto di
+  `$app->triggerEvent()`.
+- Modulo di ricerca (`mod_finder`, 2 modelli): i campi nascosti arrivano dal metodo non
+  statico dell'helper, che esiste da Joomla 5.4; sulle versioni precedenti resta quello statico.
+- Campo combinato e tabella dei campi ripetibili: asset caricati dal gestore degli asset
+  (`usePreset('awesomplete')`, `addInlineStyle()`).
+- Plugin `singleedit` 1.0.2: da Joomla 5.3 il costruttore riceve solo la configurazione;
+  fino alla 5.2 resta la forma precedente.
+
+### Requisiti
+- Invariati: Joomla 5 o 6, PHP 8.1 o successivi. Provato su Joomla 5.4.10 (PHP 8.3) e
+  6.2.0 (PHP 8.4); sintassi controllata con PHP 8.2, 8.3, 8.4 e 8.5. Le versioni di Joomla
+  dalla 5.0 alla 5.3 non sono state provate: lì il modulo di ricerca e il plugin seguono
+  la strada di prima.
+
+### Progetto
+- `publiccode.yml`: tolta la chiave `dependsOn/open`, che lo standard 0.8.0 depreca; i
+  requisiti sono nella descrizione.
+
 ## [2.1.0] — 2026-11-07
 
 Rilascio con le correzioni e le novità del riesame delle 24 issue aperte su GitHub al 7 novembre

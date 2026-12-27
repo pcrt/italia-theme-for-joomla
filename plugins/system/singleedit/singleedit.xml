@@ -5,7 +5,7 @@
     <creationDate>2026-07-16</creationDate>
     <copyright>(C) Protocolli Creativi</copyright>
     <license>GNU Affero General Public License v3.0 or later; see LICENSE</license>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <description>Consente di aprire una sola scheda di modifica alla volta dal frontend (articoli e moduli). Se ne e gia aperta una, blocca l'apertura di una seconda con un avviso.</description>
     <namespace path="src">Pcrt\Plugin\System\Singleedit</namespace>
     <files>

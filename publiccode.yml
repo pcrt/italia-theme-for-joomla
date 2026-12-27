@@ -8,8 +8,8 @@ publiccodeYmlVersion: "0"
 name: Italia Theme for Joomla
 url: "https://github.com/pcrt/italia-theme-for-joomla"
 landingURL: "https://www.protocollicreativi.it/joomla-italia-theme-template-open-source-joomla-5-6"
-softwareVersion: "2.1.0"
-releaseDate: "2026-11-07"
+softwareVersion: "2.1.1"
+releaseDate: "2026-12-27"
 
 platforms:
   - web
@@ -64,6 +64,8 @@ description:
       È stato verificato insieme ad Albo Pretorio Online, il componente open source per
       l'albo online degli enti pubblici: i due progetti sono indipendenti e possono essere
       usati anche separatamente.
+
+      **Requisiti:** Joomla 5 o 6, PHP 8.1 o successivi.
     documentation: "https://github.com/pcrt/italia-theme-for-joomla/blob/main/doc/doc.md"
     features:
       - Modello di sito delle scuole di Designers Italia su Joomla 5 e 6
@@ -95,6 +97,8 @@ description:
       Version 2.0 supports Joomla 5 and 6, fixes several WCAG 2.1 AA accessibility issues,
       removes 44 redundant files and ships 15 guides in Italian. Version 1.2.1 remains
       available for sites still on Joomla 4.
+
+      **Requirements:** Joomla 5 or 6, PHP 8.1 or later.
     documentation: "https://github.com/pcrt/italia-theme-for-joomla/blob/main/doc/doc.md"
     features:
       - Designers Italia school model on Joomla 5 and 6
@@ -120,13 +124,6 @@ localisation:
   availableLanguages:
     - it
     - en
-
-dependsOn:
-  open:
-    - name: Joomla
-      versionMin: "5.0"
-    - name: PHP
-      versionMin: "8.1"
 
 organisation:
   uri: "https://www.protocollicreativi.it"
