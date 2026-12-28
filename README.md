@@ -17,6 +17,7 @@ con l'ausilio di strumenti di intelligenza artificiale.
 | **Joomla** | 5.x e 6.x — verificato su 5.4.7 e 6.1.2 |
 | **PHP** | 8.1 o superiore — verificato su 8.4 |
 | **Licenza** | [GNU AGPL v3](LICENSE) o successiva |
+| **Catalogo** | [Scheda nel catalogo del software open source di Developers Italia](https://catalogo-software.developers.italia.it/software/f26dbed2-ca55-4dc6-9a73-dabd7f9e53ee) |
 
 ---
 
