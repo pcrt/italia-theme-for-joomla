@@ -1251,7 +1251,9 @@ a.view-all{
     line-height: 1.17;
 }
 
-#mappaluogo{
+/* Issue #20: una mappa per sede. La prima tiene l'id storico, le altre hanno solo la classe. */
+#mappaluogo,
+.mappaluogo {
     height: 300px;
 }
 
