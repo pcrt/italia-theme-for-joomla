@@ -127,6 +127,49 @@
 							/>
 					</form>
 				</field>
+				<field
+					name="showLoginTopbar"
+					type="radio"
+					label="TPL_PCRT_TOPBAR_LOGIN_LABEL"
+					description="TPL_PCRT_TOPBAR_LOGIN_DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="loginTopbarLabel"
+					type="text"
+					default=""
+					label="TPL_PCRT_TOPBAR_LOGIN_TEXT_LABEL"
+					description="TPL_PCRT_TOPBAR_LOGIN_TEXT_DESC"
+					filter="string"
+					showon="showLoginTopbar:1"
+				/>
+				<field
+					name="loginTopbarRedirect"
+					type="menuitem"
+					default=""
+					label="TPL_PCRT_TOPBAR_LOGIN_REDIRECT_LABEL"
+					description="TPL_PCRT_TOPBAR_LOGIN_REDIRECT_DESC"
+					disable="separator,alias,heading,url"
+					showon="showLoginTopbar:1"
+					>
+					<option value="">TPL_PCRT_TOPBAR_LOGIN_SAME_PAGE</option>
+				</field>
+				<field
+					name="logoutTopbarRedirect"
+					type="menuitem"
+					default=""
+					label="TPL_PCRT_TOPBAR_LOGOUT_REDIRECT_LABEL"
+					description="TPL_PCRT_TOPBAR_LOGOUT_REDIRECT_DESC"
+					disable="separator,alias,heading,url"
+					showon="showLoginTopbar:1"
+					>
+					<option value="">TPL_PCRT_TOPBAR_LOGIN_SAME_PAGE</option>
+				</field>
 			</fieldset>
 			<fieldset name="logo" label="TPL_PCRT_LOGO" description="TPL_PCRT_DESCRIPTION_LOGO_FIELDSET">
 				<field

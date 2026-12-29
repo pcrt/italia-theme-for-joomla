@@ -118,6 +118,9 @@ $wa->usePreset('template.joomla-italia-theme')
          ["template.js.carousel"]
      );
 
+// Accesso dalla topbar (issue #12): prepara $loginTopbar e $loginTopbarModale
+require __DIR__ . '/includes/login_topbar.php';
+
 // user.css e user.js del sito, se esistono (issue #47)
 require __DIR__ . '/includes/user_assets.php';
 
@@ -180,7 +183,7 @@ $app->getDispatcher()->addListener('onBeforeCompileHead', static function () use
             <?php if ($this->params->get('showTopBarMessage')) : ?>
               <a class="d-lg-block navbar-brand" href="<?= htmlspecialchars($this->params->get('topbarTitleLink')); ?>"><?php echo htmlspecialchars($this->params->get('topbarTitle')); ?></a>
             <?php endif; ?>
-            <div class="it-header-slim-right-zone">
+            <div class="it-header-slim-right-zone<?php echo $loginTopbar !== '' ? ' jit-con-accesso' : ''; ?>">
               <jdoc:include type="modules" name="lingua" style="none" />
               <?php if ($this->params->get('showBtnTopbar')) : ?>
                     	<?php
@@ -200,6 +203,8 @@ $app->getDispatcher()->addListener('onBeforeCompileHead', static function () use
 			                <?php endif; ?>
 
               <?php endif; ?>
+              <?php // Issue #12: accesso dalla topbar (includes/login_topbar.php) ?>
+              <?php echo $loginTopbar; ?>
             </div>
           </div>
         </div>
@@ -403,6 +408,8 @@ $app->getDispatcher()->addListener('onBeforeCompileHead', static function () use
   </div>
 </footer>
 
+<?php // Issue #12: finestra dell'accesso dalla topbar, fuori dall'intestazione (vedi issue #75) ?>
+<?php echo $loginTopbarModale; ?>
 
 </body>
 </html>
