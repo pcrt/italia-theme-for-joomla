@@ -90,11 +90,33 @@
       ]
     },
     {
-      "name": "template.js.bootstrap-italia",
+      "name": "template.js.popper",
+      "description": "Popper 2.11.8: posizionamento di menu a tendina, tooltip e popover.",
       "type": "script",
-      "uri": "bootstrap-italia.bundle.min.js",
+      "uri": "popper.min.js"
+    },
+    {
+      "name": "template.js.splide",
+      "description": "Splide 4.1.4: caroselli di Bootstrap Italia.",
+      "type": "script",
+      "uri": "splide.min.js"
+    },
+    {
+      "name": "template.js.anime",
+      "description": "anime.js 3.2.2: animazioni di Bootstrap Italia.",
+      "type": "script",
+      "uri": "anime.min.js"
+    },
+    {
+      "name": "template.js.bootstrap-italia",
+      "description": "Bootstrap Italia 2.18.3 senza le librerie incluse (niente lettore video): Popper, Splide e anime arrivano dagli asset qui sopra.",
+      "type": "script",
+      "uri": "bootstrap-italia.min.js",
       "dependencies": [
-        "core"
+        "core",
+        "template.js.popper",
+        "template.js.splide",
+        "template.js.anime"
       ]
     },
     {
