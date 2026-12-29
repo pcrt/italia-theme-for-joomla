@@ -20,6 +20,12 @@ table {
     vertical-align: middle !important;
 }
 
+/* Da Bootstrap Italia 2.18 le tabelle con classe "table" hanno un carattere piu' grande da
+   992px in su: il tema conserva il suo. */
+.table {
+    font-size: .7rem;
+}
+
 table>:not(caption)>*>* {
     padding: .5rem .5rem;
     background-color: var(--bs-table-bg);

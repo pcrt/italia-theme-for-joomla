@@ -15,6 +15,15 @@
         font-size: 1.03rem;
     }
 
+    /* Bootstrap Italia 2.18 scrive le voci del menu come "li.nav-item a.nav-link", che
+       prevale sulla regola qui sopra: senza questa il menu perdeva grassetto e spaziatura.
+       La misura del carattere resta fuori di proposito: quella del menu secondario la
+       decide Bootstrap Italia. */
+    .navbar .navbar-collapsable .navbar-nav li.nav-item a.nav-link{
+        padding: 13px 18px;
+        font-weight: 600;
+    }
+
     .navbar .navbar-collapsable .navbar-nav li:first-child a.nav-link{
         padding-left: 0;
     }

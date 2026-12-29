@@ -1542,7 +1542,8 @@ a.cardblu:hover{
 .com-finder .awesomplete > input {
     display: block;
     border: 1px solid #d6d6d6;
-    border-radius: 6px 0px 0px 6px;
+    /* !important: Bootstrap Italia 2.18 azzera gli angoli di .form-control con !important */
+    border-radius: 6px 0px 0px 6px !important;
     height: 48px;
 }
 

@@ -1,3 +1,40 @@
+/* SCALA TIPOGRAFICA DEL TEMA
+   Fino alla 2.1 titoli, paragrafi ed elenchi prendevano le misure da Bootstrap Italia 2.3.
+   Bootstrap Italia 2.18 ha una scala nuova: paragrafi ed elenchi piu' grandi con interlinea
+   fissa, titoli piu' grandi, grassetto piu' pesante. Applicata al tema rovescia le gerarchie
+   (il testo di una scheda diventa piu' grande del suo titolo) e allunga le pagine, quindi il
+   tema conserva la scala con cui e' stato disegnato. Queste regole stanno in cima al foglio:
+   tutto cio' che segue, e user.css, le puo' ancora correggere. */
+h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
+    margin-bottom: 8px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+h1, .h1 { font-size: 2.5rem; letter-spacing: -1px; }
+h2, .h2 { font-size: 2rem; line-height: 1.25; letter-spacing: normal; }
+h3, .h3 { font-size: 1.75rem; line-height: 1.1428; letter-spacing: normal; }
+h4, .h4 { font-size: 1.5rem; line-height: 1.1666; letter-spacing: normal; }
+h5, .h5 { font-size: 1.25rem; font-weight: 400; letter-spacing: normal; }
+h6, .h6 { font-size: 1rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; }
+p, ul, ol, dl { font-size: inherit; line-height: inherit; }
+b, strong { font-weight: 600; }
+small, .small { font-size: .9375rem; font-weight: 400; }
+.lead { font-size: 1.25rem; line-height: inherit; }
+blockquote, .blockquote, figcaption { font-size: inherit; line-height: inherit; }
+.blockquote-footer { font-size: .777rem; }
+caption { font-size: .777rem; line-height: 1.4285; }
+code, kbd, pre { font-size: .875em; }
+pre code { font-size: 1em; }
+
+@media (min-width: 576px){
+    h1, .h1 { font-size: 2.666rem; letter-spacing: -1.2px; line-height: 1.25; }
+    h2, .h2 { font-size: 2.222rem; line-height: 1.2; }
+    h3, .h3 { font-size: 1.777rem; line-height: 1.25; }
+    h4, .h4 { font-size: 1.555rem; line-height: 1.428; font-weight: 600; }
+    h5, .h5 { font-size: 1.333rem; }
+    small, .small { font-size: .8888rem; }
+}
+
 /* GENERALE */
 
 html{
@@ -1562,4 +1599,25 @@ a.view-all{
 .filtro-tipologia-link:focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 2px;
+}
+
+/* BOOTSTRAP ITALIA 2.18: regole del tema che la libreria nuova scavalcava */
+
+/* Nelle schede Bootstrap Italia 2.18 rende "inline-block" ogni collegamento
+   (.card .card-body a). I collegamenti dentro un testo devono poter andare a capo come il
+   testo; i pulsanti e i collegamenti con una classe propria restano come li vuole la libreria. */
+.card .card-body p a:not([class]),
+.card .card-body li a:not([class]),
+.card .card-body joomla-hidden-mail a {
+    display: inline;
+}
+
+/* Mappe dentro una scheda (sedi e luoghi): i comandi di Leaflet tornano com'erano, altrimenti
+   i pulsanti dello zoom si affiancano invece di stare uno sopra l'altro. */
+.card .card-body .leaflet-bar a {
+    display: block;
+}
+
+.card .card-body .leaflet-control-attribution a {
+    display: inline;
 }

@@ -160,7 +160,7 @@ Prima di modificare `pcrt-*.css` chiediti se una regola in `user.css` non basta.
 
 ## 9. Bootstrap e jQuery del core vengono disattivati di proposito
 
-Il bundle di Bootstrap Italia contiene già Bootstrap 5. Quando un'estensione (o una
+Il JavaScript di Bootstrap Italia contiene già Bootstrap 5. Quando un'estensione (o una
 pagina di componente, come la modifica di un modulo dal sito) fa caricare a Joomla
 anche `media/vendor/bootstrap/js/collapse.min.js` o `dropdown.min.js`, due gestori
 sullo stesso `data-bs-toggle` fanno aprire e richiudere subito fisarmoniche e menu a
@@ -183,3 +183,74 @@ molto ripetute.
 
 Conseguenza: nella versione inglese del sito quei testi restano in italiano, e sono
 proprio quelli che legge uno screen reader.
+
+## 11. Aggiornare Bootstrap Italia
+
+Dalla 2.2.0 il tema distribuisce **Bootstrap Italia 2.18.3** (prima 2.3.5). I file
+vengono dal pacchetto npm `bootstrap-italia`, senza modifiche:
+
+| File del tema (`media/templates/site/joomla-italia-theme/`) | Nel pacchetto npm |
+|---|---|
+| `css/bootstrap-italia.min.css` | `dist/css/bootstrap-italia.min.css` |
+| `js/bootstrap-italia.min.js` | `dist/js/bootstrap-italia.min.js` |
+| `images/sprites.svg` | `dist/svg/sprites.svg` |
+
+**Non usare `bootstrap-italia.bundle.min.js`.** Fino alla 2.3.5 era il file giusto; nelle
+versioni recenti il «bundle» contiene anche il lettore video (video.js) e pesa un
+megabyte, per una funzione che il tema non usa. Il file senza librerie incluse si
+aspetta di trovare già caricate tre librerie, che il tema distribuisce come asset
+separati (`joomla.asset.json`), nelle versioni chieste dal `package.json` di Bootstrap
+Italia:
+
+| Asset | File | Pacchetto npm |
+|---|---|---|
+| `template.js.popper` | `js/popper.min.js` | `@popperjs/core` 2.11.8, `dist/umd/popper.min.js` |
+| `template.js.splide` | `js/splide.min.js` | `@splidejs/splide` 4.1.4, `dist/js/splide.min.js` |
+| `template.js.anime` | `js/anime.min.js` | `animejs` 3.2.2, `lib/anime.min.js` |
+
+L'asset `template.js.bootstrap-italia` ha conservato il nome e dipende dai tre qui sopra:
+chi lo richiama da un template figlio o da un override non deve cambiare nulla.
+
+Quando aggiorni:
+
+1. scarica i pacchetti con `npm pack` e controlla che l'impronta coincida con quella del
+   registro (`npm view bootstrap-italia@<versione> dist.shasum`);
+2. guarda nel `package.json` di Bootstrap Italia se sono cambiate le versioni di Popper,
+   Splide e anime;
+3. confronta lo sprite: un'icona tolta o rinominata lascia un vuoto senza errori (nel
+   passaggio dalla 2.3.5 alla 2.18.3 nessuna icona è stata tolta e 18 sono state
+   aggiunte);
+4. riguarda le pagine: intestazione che si riduce scorrendo, menu da telefono, menu a
+   tendina, finestre (ricerca, accesso), fisarmoniche, caroselli, linea del tempo;
+5. fotografa le stesse pagine prima e dopo, alla stessa larghezza, e confrontale: una
+   regola nuova di Bootstrap Italia può scavalcare una regola del tema senza dare errori
+   (vedi qui sotto).
+
+### Cosa il tema conserva della grafica di prima
+
+Bootstrap Italia 2.18 non è la 2.3 con qualche componente in più: ha una scala dei
+caratteri nuova e misura in `rem` ciò che prima misurava in pixel. Applicata così com'è
+cambiava l'aspetto di ogni pagina: paragrafi ed elenchi più grandi dei titoli delle
+schede, menu principale senza grassetto, pagine più alte di centinaia di pixel. Il tema
+quindi tiene per sé alcune scelte. Sono regole CSS con un commento che le spiega:
+
+| Dove | Cosa conserva |
+|---|---|
+| `css/pcrt-main.css`, in cima («Scala tipografica del tema») | misure e interlinea di titoli, paragrafi, elenchi, citazioni, didascalie, codice; grassetto a 600; testo piccolo |
+| `css/pcrt-main.css`, in fondo | i collegamenti dentro il testo delle schede vanno a capo come il testo; i comandi delle mappe Leaflet dentro una scheda |
+| `css/pcrt-menu.css` | grassetto e spaziatura delle voci del menu principale |
+| `css/table.css` | il carattere delle tabelle con classe `table` |
+| `css/pcrt-jit.css` | gli angoli arrotondati del campo di ricerca |
+
+Il resto è quello di Bootstrap Italia 2.18, e cambia di poco rispetto alla 2.1: margini,
+spaziature e testo dei pulsanti seguono il carattere di base del tema (17 px da 576 px di
+larghezza), quindi crescono del 6%; testi della topbar, pulsanti piccoli, etichette,
+linguette e campi dei moduli hanno le misure nuove della libreria.
+
+Se una versione futura di Bootstrap Italia cambia ancora la scala, il blocco in cima a
+`pcrt-main.css` è il punto in cui decidere: tenerlo (il tema resta com'è) oppure toglierlo
+e ridisegnare le misure del tema sulla scala nuova.
+
+> Chi aggiorna il tema dalla 2.1.x conserva sul server il vecchio
+> `js/bootstrap-italia.bundle.min.js`: Joomla non cancella i file che un aggiornamento
+> non contiene più. Non viene più caricato e si può eliminare.

@@ -280,7 +280,10 @@ tutte con licenze open source:
 
 | Componente | Licenza |
 |---|---|
-| [Bootstrap Italia](https://italia.github.io/bootstrap-italia/) (bundle, include Bootstrap 5 e Popper.js) | BSD-3-Clause |
+| [Bootstrap Italia](https://italia.github.io/bootstrap-italia/) 2.18.3 (include Bootstrap 5) | BSD-3-Clause |
+| [Popper](https://popper.js.org/) 2.11.8 | MIT |
+| [Splide](https://splidejs.com/) 4.1.4 | MIT |
+| [anime.js](https://animejs.com/) 3.2.2 | MIT |
 | [jQuery](https://jquery.com/) 3.6.2 | MIT |
 | [Owl Carousel 2](https://owlcarousel2.github.io/OwlCarousel2/) | MIT |
 | [Leaflet](https://leafletjs.com/) 1.9.4 | BSD-2-Clause |
