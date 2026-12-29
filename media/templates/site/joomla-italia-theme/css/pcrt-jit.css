@@ -1575,6 +1575,16 @@ a.cardblu:hover{
     color: #fff;
 }
 
+/* Issue #63: testo introduttivo della linea del tempo, sotto il titolo */
+.timeline .it-header-block-title .timeline-sottotitolo {
+    max-width: 46rem;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: #fff;
+}
+
 .timeline .card{
     background: none!important;
     background-color: transparent!important;

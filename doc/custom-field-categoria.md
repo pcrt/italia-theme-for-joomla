@@ -26,9 +26,23 @@ Elenco ripetibile che genera la timeline.
 
 | Campo | Contenuto |
 |---|---|
-| **Titolo Timeline** | intestazione del blocco |
-| **Sottotitolo Timeline** | riga sotto il titolo |
+| **Titolo Timeline** | titolo del blocco, al posto dell'etichetta «Storia della Scuola» |
+| **Sottotitolo Timeline** | testo introduttivo sotto il titolo |
 | **Storia della Scuola** | l'elenco degli eventi (pulsante *+* per aggiungerne uno) |
+
+> **Titolo e sottotitolo vanno attivati** *(dalla versione 2.2.0; prima il tema non li
+> leggeva)*. Il quickstart li installa come campi «solo per sottomodulo» e senza
+> categoria, quindi fra i campi della categoria non si vedono. In **Contenuti ▸ Campi**,
+> contesto **Categorie**, apri *Titolo Timeline* e poi *Sottotitolo Timeline* e imposta:
+>
+> - **Usa solo in sottomodulo: No**;
+> - **Categoria**: quella della pagina Scuola, oppure *Tutte*.
+>
+> Da quel momento li trovi fra i campi della categoria. Se li lasci vuoti il blocco si
+> intitola come prima, con l'etichetta del campo *Storia della Scuola*.
+>
+> Il tema li riconosce dal **nome** del campo (`titolo-timeline`, `sottotitolo-timeline`)
+> o dal titolo: se li crei tu, chiamali così, di tipo *Testo* o *Area di testo*.
 
 Ogni evento contiene:
 

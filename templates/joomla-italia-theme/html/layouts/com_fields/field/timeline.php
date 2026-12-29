@@ -11,6 +11,7 @@
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
+use Joomla\Component\Fields\Administrator\Helper\FieldsHelper;
 
 if (!array_key_exists('field', $displayData)) {
     return;
@@ -32,16 +33,53 @@ if ($value == '') {
     return;
 }
 
+// Issue #63: titolo e testo introduttivo della linea del tempo. Sono due campi della stessa
+// categoria, "Titolo Timeline" e "Sottotitolo Timeline" (nomi titolo-timeline e
+// sottotitolo-timeline, vedi doc/custom-field-categoria.md). Se il titolo e' compilato prende
+// il posto dell'etichetta del campo; se manca resta l'etichetta, come nelle versioni precedenti.
+$elemento          = $displayData['item'] ?? null;
+$titoloBlocco      = '';
+$sottotitoloBlocco = '';
+
+if (is_object($elemento)) {
+    $campiVicini = (!empty($elemento->jcfields) && is_array($elemento->jcfields)) ? $elemento->jcfields : null;
+
+    if ($campiVicini === null && !empty($displayData['context'])) {
+        $campiVicini = FieldsHelper::getFields($displayData['context'], $elemento, true);
+    }
+
+    foreach ((array) $campiVicini as $vicino) {
+        $nomeVicino   = strtolower(trim((string) ($vicino->name ?? '')));
+        $titoloVicino = strtolower(trim((string) ($vicino->title ?? '')));
+        $testoVicino  = is_scalar($vicino->rawvalue ?? null) ? trim(strip_tags((string) $vicino->rawvalue)) : '';
+
+        if ($nomeVicino === 'titolo-timeline' || $titoloVicino === 'titolo timeline') {
+            $titoloBlocco = $testoVicino;
+        } elseif ($nomeVicino === 'sottotitolo-timeline' || $titoloVicino === 'sottotitolo timeline') {
+            $sottotitoloBlocco = $testoVicino;
+        }
+    }
+}
+
+if ($titoloBlocco === '' && $showLabel == 1) {
+    $titoloBlocco = (string) $label;
+}
+
 ?>
 
 <div class="bg-blue-dark section section-padding timeline">
     <div class="container">
 
         <div class="it-carousel-wrapper it-carousel-landscape-abstract-three-cols it-carousel-landscape-abstract-three-cols-arrow-visible splide" data-bs-carousel-splide>
-            <?php if ($showLabel == 1) : ?>
+            <?php if ($titoloBlocco !== '' || $sottotitoloBlocco !== '') : ?>
             <div class="it-header-block">
                 <div class="it-header-block-title text-center">
-                    <h3 class="mb-4"><?php echo htmlentities($label, ENT_QUOTES | ENT_IGNORE, 'UTF-8'); ?></h3>
+                    <?php if ($titoloBlocco !== '') : ?>
+                    <h3 class="<?php echo $sottotitoloBlocco !== '' ? 'mb-2' : 'mb-4'; ?>"><?php echo htmlentities($titoloBlocco, ENT_QUOTES | ENT_IGNORE, 'UTF-8'); ?></h3>
+                    <?php endif; ?>
+                    <?php if ($sottotitoloBlocco !== '') : ?>
+                    <p class="timeline-sottotitolo mb-4"><?php echo nl2br(htmlentities($sottotitoloBlocco, ENT_QUOTES | ENT_IGNORE, 'UTF-8')); ?></p>
+                    <?php endif; ?>
                 </div>
             </div>
             <?php endif; ?>
