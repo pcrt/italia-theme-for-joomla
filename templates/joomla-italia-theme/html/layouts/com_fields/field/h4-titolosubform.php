@@ -36,7 +36,7 @@ if ($value == '') {
 
 ?>
 <?php if ($showLabel == 1) : ?>
-    <h4 id="art-par-<?php echo $fieldid; ?>"><?php echo htmlentities($label, ENT_QUOTES | ENT_IGNORE, 'UTF-8'); ?></h2>
+    <h4 id="art-par-<?php echo $fieldid; ?>"><?php echo htmlentities($label, ENT_QUOTES | ENT_IGNORE, 'UTF-8'); ?></h4>
 <?php endif; ?>
 
 <?php echo $value; ?>

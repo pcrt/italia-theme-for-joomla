@@ -123,6 +123,7 @@
 							label="link"
 							size="30"
 							filter="url"
+							relative="true"
 							validate="url"
 							/>
 					</form>
@@ -255,6 +256,7 @@
 							label="TPL_PCRT_GET_IN_TOUCH_SUBURL"
 							size="30"
 							filter="url"
+							relative="true"
 							validate="url"
 							/>
 					</form>
