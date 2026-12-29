@@ -24,6 +24,118 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/).
 
 ---
 
+## [2.2.0] — 2026-12-29
+
+Le cinque richieste rimandate alla 2.2: accesso dalla topbar, più sedi con la loro mappa,
+responsabili delle strutture, titolo e testo della linea del tempo, Bootstrap Italia
+aggiornato. Le prime quattro sono spente finché non le accendi. Bootstrap Italia 2.18.3
+vale invece per tutti: il tema conserva i suoi caratteri e il suo menu, ma qualche
+componente cambia di poco (vedi «Cosa cambia nell'aspetto»).
+
+Provata su due copie del sito dimostrativo, con Joomla 6.2.0 (PHP 8.4) e con Joomla
+5.4.10 (PHP 8.3):
+- con le novità spente, il codice di ogni pagina (340 e 377 pagine, più 62 aperte con ogni
+  modello di articolo, categoria e tag) confrontato con quello della 2.1.1: cambiano solo i
+  file JavaScript caricati, il riquadro dei luoghi, i titoli chiusi con il tag giusto e le
+  virgolette nei titoli dei contenuti collegati. Nessun avviso di PHP, nessuna chiamata
+  deprecata in più;
+- 52 pagine fotografate da computer e da telefono e confrontate con la 2.1.1 (vedi «Cosa
+  cambia nell'aspetto»);
+- con le novità accese, 56 controlli nel browser per ciascun sito: mappe, schede delle
+  persone, linea del tempo, accesso e uscita dalla topbar con mouse, tastiera e telefono,
+  opzioni dal pannello. Tutti superati, senza errori JavaScript;
+- sintassi dei file PHP verificata con PHP 8.1, 8.2, 8.3 e 8.4.
+
+### Aggiunto
+- **#12 Accesso dalla topbar.** Nuova opzione *Accesso dalla topbar* nello stile del
+  template (scheda Topbar): il pulsante «Accedi» apre il modulo di accesso in una
+  finestra; chi è collegato vede il proprio nome con un menu («Il mio profilo», «Esci»).
+  Si possono scegliere il testo del pulsante e la pagina dopo l'accesso e dopo l'uscita.
+  Il modulo è quello di accesso di Joomla, senza crearne uno nel gestore dei moduli:
+  valgono «Ricordami», passkey e verifica in due passaggi. Senza JavaScript il pulsante
+  porta alla pagina di accesso. Con credenziali sbagliate Joomla mostra la sua pagina di
+  accesso con l'errore, come per ogni modulo di accesso. Guida in `doc/topbar.md`.
+- **#20 Più sedi, ciascuna con la sua mappa.** I campi dei luoghi (*Sede*, *Dove si
+  trova*, *Luogo*, *Luoghi in cui viene erogato il servizio*, e ora anche *Sedi* e
+  *Luoghi*) disegnano un riquadro per ogni riga, con la mappa di quella riga. Prima tutte
+  le righe finivano in un solo riquadro, con la mappa dell'ultima. Come creare un campo
+  con più sedi: `doc/custom-field-articoli.md`.
+- **#18 Responsabili e persone di una struttura.** Un campo SQL che legge i contatti di
+  Joomla (`#__contact_details`) esce come schede delle persone: foto o icona, nome e
+  incarico, con il collegamento alla pagina della persona. Come creare il campo:
+  `doc/custom-field-articoli.md`.
+- **#63 Titolo e testo introduttivo della linea del tempo.** I campi di categoria *Titolo
+  Timeline* e *Sottotitolo Timeline*, che il tema non leggeva, diventano il titolo del
+  blocco (al posto dell'etichetta «Storia della Scuola») e il testo sotto il titolo. Vanno
+  attivati: `doc/custom-field-categoria.md`.
+
+### Modificato
+- **#25 Bootstrap Italia 2.18.3** (era 2.3.5): CSS, icone e JavaScript. Nessuna icona
+  tolta, 18 aggiunte. Il JavaScript è il file ufficiale senza librerie incluse: il
+  «bundle» della 2.18.3 contiene anche un lettore video che il tema non usa e pesa un
+  megabyte. Popper 2.11.8, Splide 4.1.4 e anime.js 3.2.2 arrivano come asset separati
+  (`template.js.popper`, `template.js.splide`, `template.js.anime`), dai pacchetti npm;
+  l'asset `template.js.bootstrap-italia` conserva il nome. Come si aggiorna:
+  `doc/manutenzione.md`, punto 11.
+- **Il tema conserva la sua grafica.** Bootstrap Italia 2.18 ha una scala dei caratteri
+  nuova e regole più forti sul menu: applicata così com'è cambiava ogni pagina (paragrafi
+  più grandi dei titoli delle schede, menu senza grassetto, pagine più alte di centinaia
+  di pixel). Il tema quindi ripete nei suoi fogli le misure con cui è stato disegnato:
+  titoli, paragrafi, elenchi, grassetto e testo piccolo (in cima a `pcrt-main.css`), voci
+  del menu principale (`pcrt-menu.css`), carattere delle tabelle (`table.css`),
+  collegamenti dentro il testo delle schede e comandi delle mappe, angoli del campo di
+  ricerca. L'elenco è in `doc/manutenzione.md`, punto 11.
+- Il modulo di accesso con layout `italia` (issue #49) prende i campi da un file comune
+  (`html/mod_login/italia_campi.php`), lo stesso della finestra di accesso. La pagina che
+  produce non cambia.
+- Ai layout dei campi (`html/layouts/com_fields/field/*.php`) arrivano anche l'elemento e
+  il contesto, oltre al campo: servono a quelli che leggono gli altri campi dello stesso
+  elemento, come la linea del tempo.
+
+### Corretto
+- **Mappe dei luoghi**: le coordinate si stampavano nello script così come erano scritte
+  nel campo. Ora valgono solo due numeri «latitudine, longitudine»; una riga senza
+  coordinate, o con coordinate scritte in un altro modo, esce senza mappa invece di
+  lasciare un riquadro vuoto e un errore JavaScript. Ogni mappa ha un identificativo
+  proprio (`mappaluogo`, `mappaluogo-2`…): due campi di luogo nella stessa pagina non si
+  disturbano più.
+- **Contenuti collegati** (campi SQL): un articolo collegato e poi cancellato produceva
+  avvisi di PHP in mezzo alla pagina; ora la sua scheda non esce. Il titolo
+  dell'articolo collegato è stampato con i caratteri speciali protetti.
+- Titolo dei campi con layout `h4-titolosubform`: l'`<h4>` si chiudeva con `</h2>`.
+- **Opzioni del template che non si salvavano.** Con un collegamento relativo in un
+  pulsante della topbar o in un collegamento social (per esempio `/area-riservata`; il
+  sito dimostrativo ne ha uno) Joomla rifiutava di salvare lo stile: «URL non valido:
+  manca il protocollo». I due campi ora accettano anche i collegamenti relativi.
+
+### Cosa cambia nell'aspetto
+Con Bootstrap Italia 2.18.3, e senza accendere nulla:
+- margini, spaziature e testo dei pulsanti ora seguono il carattere di base del tema (17 px
+  da 576 px di larghezza in su) e crescono del 6%: da computer le pagine sono più alte di
+  14–69 px (al massimo il 2,7% dell'altezza), da telefono restano quasi uguali (da −20 a
+  +8 px);
+- nella topbar i testi passano da 13 a 15 px;
+- i pulsanti piccoli (`btn-sm`) hanno il testo a 17 px invece di 14;
+- etichette (`badge`), linguette (`nav-tabs`) e voci degli elenchi di collegamenti hanno le
+  misure nuove della libreria;
+- nei moduli il testo scritto nei campi non è più in grassetto e l'etichetta delle caselle
+  da spuntare è più grande;
+- il grigio dei testi attenuati (`text-muted`) è leggermente diverso.
+
+Chi ha un `user.css` o degli override che usano classi di Bootstrap Italia riguardi le
+proprie pagine dopo l'aggiornamento.
+
+### Da sapere
+- Nel JavaScript di Bootstrap Italia il carosello non si chiama più `bootstrap.CarouselBI`
+  ma `bootstrap.Carousel`. Il tema non lo richiama per nome (i caroselli partono da soli
+  dagli attributi `data-bs-carousel-splide`); riguarda solo chi lo usa in uno script suo.
+- Chi aggiorna dalla 2.1.x conserva sul server il vecchio
+  `js/bootstrap-italia.bundle.min.js`, che non viene più caricato: Joomla non cancella i
+  file che un aggiornamento non contiene più. Si può eliminare.
+- Il plugin `singleedit` resta alla 1.0.2.
+
+---
+
 ## [2.1.1] — 2026-12-27
 
 Release di manutenzione: toglie dal tema le chiamate che Joomla 7 non avrà più e un avviso

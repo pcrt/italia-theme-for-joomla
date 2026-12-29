@@ -71,6 +71,7 @@ La scheda più ricca, dal modello dei servizi pubblici.
 | Cosa fa | ✅ |
 | Contatta la struttura | ✅ |
 | Servizi di cui la struttura è responsabile, Sede | — |
+| Più sedi, Responsabile *(campi da creare, vedi sotto)* | — |
 
 ### Le carte della scuola *(e sottocategorie)*
 | Campo | Obbligatorio |
@@ -131,6 +132,62 @@ loro**: un servizio alla struttura che lo eroga, un luogo ai servizi che ospita.
 
 > Se la tendina è vuota, non è un guasto: **non hai ancora creato i contenuti da
 > collegare**. Crea prima le strutture e i luoghi, poi i servizi.
+
+### Più sedi, ciascuna con la sua mappa
+
+*Dalla versione 2.2.0.* I campi dei luoghi (*Sede*, *Dove si trova*, *Luogo*, *Luoghi in
+cui viene erogato il servizio*) disegnano **un riquadro per ogni riga**: a sinistra la
+mappa, a destra nome, indirizzo, orari e recapiti. Prima tutte le righe finivano in un
+solo riquadro, con una sola mappa.
+
+I campi installati dal quickstart accettano **una riga sola**, e Joomla non permette di
+rendere ripetibile un campo che esiste già. Per indicare più sedi serve un campo nuovo:
+
+1. **Contenuti ▸ Campi ▸ Nuovo**, tipo **Sottocampo** (è il subform).
+2. Titolo ed etichetta: `Sedi`. Il tema riconosce il blocco dei luoghi dall'**etichetta**:
+   vanno bene `Sede`, `Sedi`, `Luogo`, `Luoghi`, `Dove si trova` e `Luoghi in cui viene
+   erogato il servizio`, scritte così.
+3. **Ripetibile: Sì**. In **Campi aggiuntivi** aggiungi gli stessi del campo *Sede* — Nome
+   Sede, Indirizzo, Orari, Gps, Email, PEC, Telefono — ciascuno con **Valori di
+   rendering: Sì**.
+4. Opzioni ▸ **Layout**: `h4-titolosubform`, che stampa il titolo del blocco e lo mette
+   nell'indice della pagina.
+5. **Categoria**: quelle in cui serve (per le strutture, le sottocategorie di
+   *Organizzazione*).
+6. Riporta i dati delle sedi nel campo nuovo e poi sospendi il vecchio campo *Sede*:
+   finché sono compilati tutti e due la pagina mostra due blocchi.
+
+Le coordinate vanno nel campo **Gps** come `latitudine, longitudine`, con il punto come
+separatore decimale: `43.2175, 13.3068`. Una riga senza coordinate, o con coordinate
+scritte in un altro modo, esce senza mappa e a tutta larghezza.
+
+### I responsabili e le persone di una struttura
+
+*Dalla versione 2.2.0.* Le persone del sito sono i **contatti** di Joomla (Componenti ▸
+Contatti), gli stessi della pagina *Le persone*. Per indicare in una struttura chi ne è
+responsabile, o chi ne fa parte:
+
+1. **Contenuti ▸ Campi ▸ Nuovo**, tipo **SQL**.
+2. Titolo ed etichetta: `Responsabile`. Il nome è libero: `Responsabili`, `Persone`,
+   `Referenti`.
+3. **Query**:
+
+   ```sql
+   SELECT id AS value, name AS text FROM #__contact_details WHERE published = 1 ORDER BY name
+   ```
+
+4. **Multiplo: Sì**, se le persone possono essere più d'una.
+5. Opzioni ▸ **Layout**: `h4-titolosubform`.
+6. **Categoria**: *Organizzazione*, o le sottocategorie in cui serve.
+
+Nell'articolo della struttura le persone si scelgono dalla tendina. In pagina ogni
+persona è una scheda con la foto del contatto (o un'icona, se la foto non c'è), il nome e
+l'incarico — il campo *Posizione* del contatto — e porta alla sua pagina. Un contatto non
+pubblicato, o riservato a un livello di accesso che il visitatore non ha, non compare.
+
+> Il tema capisce che si tratta di persone **dalla query**: se legge la tabella dei
+> contatti (`#__contact_details`) disegna le schede delle persone, altrimenti quelle
+> degli articoli.
 
 ---
 
