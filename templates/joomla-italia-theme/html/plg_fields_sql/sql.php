@@ -16,6 +16,7 @@ use Joomla\Database\ParameterType;
 use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
+use Joomla\Component\Contact\Site\Helper\RouteHelper as ContactRouteHelper;
 use Joomla\Component\Content\Administrator\Extension\ContentComponent;
 use Joomla\Component\Content\Site\Helper\RouteHelper;
 
@@ -69,75 +70,93 @@ try {
     $items = $db->loadObjectList();
 }
 
-$texts = [];
+// Issue #18: le persone del sito sono contatti di Joomla. Se la query del campo legge la
+// tabella dei contatti (#__contact_details) le voci scelte sono persone e non articoli:
+// escono come schede con foto (o icona), nome e incarico, e portano alla pagina della persona.
+$ePersone = stripos($sql, 'contact_details') !== false;
+
+$texts   = [];
+$scelte  = array_map('strval', $value);
+$livelli = Factory::getApplication()->getIdentity()->getAuthorisedViewLevels();
 ?>
 <div class="row mb-5">
 <?php
 foreach ($items as $item) {
-    if (in_array($item->value, $value)) {
-        $array[]=$item->text;
-        $texts[] = $item->text;
+    // Solo le voci scelte nel campo: se la query con HAVING fallisce arrivano tutte.
+    if (!in_array((string) $item->value, $scelte, true)) {
+        continue;
     }
 
-    //echo $item->value;
+    $array[] = $item->text;
+    $texts[] = $item->text;
 
+    if ($ePersone) {
+        $idPersona = (int) $item->value;
+        $queryP    = $db->createQuery()
+            ->select($db->quoteName(['id', 'name', 'alias', 'catid', 'language', 'con_position', 'image']))
+            ->from($db->quoteName('#__contact_details'))
+            ->where($db->quoteName('id') . ' = :idpersona')
+            ->where($db->quoteName('published') . ' = 1')
+            ->whereIn($db->quoteName('access'), $livelli)
+            ->bind(':idpersona', $idPersona, ParameterType::INTEGER);
+        $persona = $db->setQuery($queryP)->loadObject();
 
-    /*
-    $db2 = Factory::getContainer()->get('DatabaseDriver');
+        // Contatto cancellato, non pubblicato o riservato: nessuna scheda.
+        if (!$persona) {
+            continue;
+        }
+
+        $nomePersona = htmlspecialchars((string) $persona->name, ENT_QUOTES, 'UTF-8');
+        ?>
+<div class="col-12 col-lg-6 mb-4">
+    <div class="card card-servizi card-bg card-icon card-persona rounded h-100">
+        <a href="<?php echo Route::_(ContactRouteHelper::getContactRoute($persona->id . ':' . $persona->alias, $persona->catid, $persona->language)); ?>">
+            <div class="card-body">
+                <?php if (!empty($persona->image)) : ?>
+                    <div class="avatar">
+                        <?php echo LayoutHelper::render('joomla.html.image', ['src' => $persona->image, 'alt' => '']); ?>
+                    </div>
+                <?php else : ?>
+                    <svg class="icon" aria-hidden="true">
+                        <use xlink:href="<?= $baseImagePath ?>sprites.svg#it-user"></use>
+                    </svg>
+                <?php endif; ?>
+                <div class="card-icon-content">
+                    <p>
+                        <strong><?php echo $nomePersona; ?></strong>
+                    </p>
+                    <?php if (trim((string) $persona->con_position) !== '') : ?>
+                        <small><?php echo htmlspecialchars((string) $persona->con_position, ENT_QUOTES, 'UTF-8'); ?></small>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+        <?php
+        continue;
+    }
+
+    // SELECT id as 'value', title as 'text' FROM #__content WHERE catid=39
+    $db2    = Factory::getContainer()->get('DatabaseDriver');
     $query2 = $db2->createQuery();
-    $query2->select($db2->quoteName(array('content.title', 'introtext', 'fulltext', 'catid', 'categories.parent_id', 'categories.level', 'fields_cat.field_id', 'fields.id', 'fields.label')))
-    ->from($db2->quoteName('#__content', "content"))
-    ->leftJoin($db2->quoteName("#__categories", "categories") . ' ON ' . $db2->quoteName("content.catid") . " = " . $db2->quoteName("categories.id"))
-    ->leftJoin($db2->quoteName("#__fields_categories", "fields_cat") . ' ON ' . $db2->quoteName("categories.parent_id") . " = " . $db2->quoteName("fields_cat.category_id"))
-    ->leftJoin($db2->quoteName("#__fields", "fields") . ' ON ' . $db2->quoteName("fields_cat.field_id") . " = " . $db2->quoteName("fields.id"))
-    ->where($db2->quoteName('content.id') . ' = '. $item->value);
+    $query2->select($db2->quoteName(['content.id', 'content.title', 'content.introtext', 'content.fulltext', 'content.catid', 'content.alias', 'content.language', 'categories.parent_id', 'categories.level']))
+        ->from($db2->quoteName('#__content', 'content'))
+        ->leftJoin($db2->quoteName('#__categories', 'categories') . ' ON ' . $db2->quoteName('content.catid') . ' = ' . $db2->quoteName('categories.id'))
+        ->where($db2->quoteName('content.id') . ' = ' . (int) $item->value);
     $db2->setQuery($query2);
     $items2 = $db2->loadObjectList();
 
-
-    echo $items2[0]->title;
-    echo $items2[0]->id;
-
-    foreach ($items2 as $item2) {
-        echo '<p>'.$item2->label.'</p>';
-
-        $db3 = Factory::getContainer()->get('DatabaseDriver');
-        $query3 = $db3->createQuery();
-        $query3->select($db3->quoteName(array('value')))
-        ->from($db3->quoteName('#__fields_values', "campi"))
-        ->where($db3->quoteName('campi.field_id') . ' = '. $item2->id)
-        ->where($db3->quoteName('campi.item_id') . ' = '. $item->value);
-
-        $db3->setQuery($query3);
-        $items3 = $db3->loadObjectList();
-
-
-        foreach ($items3 as $item3) {
-            echo $item3->value;
-        }
+    // Articolo collegato che non esiste piu': nessuna scheda (prima usciva un avviso di PHP).
+    if (empty($items2[0])) {
+        continue;
     }
-*/
 
-
-// SELECT id as 'value', title as 'text' FROM #__content WHERE catid=39
-
-
-$db2 = Factory::getContainer()->get('DatabaseDriver');
-$query2 = $db2->createQuery();
-$query2->select($db2->quoteName(array('content.id', 'content.title', 'content.introtext', 'content.fulltext', 'content.catid', 'content.alias', 'content.language', 'categories.parent_id', 'categories.level')))
-->from($db2->quoteName('#__content', "content"))
-->leftJoin($db2->quoteName("#__categories", "categories") . ' ON ' . $db2->quoteName("content.catid") . " = " . $db2->quoteName("categories.id"))
-->where($db2->quoteName('content.id') . ' = '. $item->value);
-$db2->setQuery($query2);
-$items2 = $db2->loadObjectList();
-
-
-
-
-?>
+    $titoloCollegato = htmlspecialchars((string) $items2[0]->title, ENT_COMPAT, 'UTF-8');
+    ?>
 <div class="col-12 col-lg-6 mb-4">
     <div class="card card-servizi card-bg card-icon rounded h-100" <?php echo $dtelm; ?>>
-        <a href="<?php echo Route::_(RouteHelper::getArticleRoute($items2[0]->id . ':' . $items2[0]->alias, $items2[0]->catid, $items2[0]->language)); ?>" title="<?php echo $items2[0]->title; ?>">
+        <a href="<?php echo Route::_(RouteHelper::getArticleRoute($items2[0]->id . ':' . $items2[0]->alias, $items2[0]->catid, $items2[0]->language)); ?>" title="<?php echo $titoloCollegato; ?>">
 
         <div class="card-body">
                 <svg class="icon">
@@ -145,7 +164,7 @@ $items2 = $db2->loadObjectList();
                 </svg>
                 <div class="card-icon-content">
                     <p>
-                        <strong><?php echo $items2[0]->title; ?></strong>
+                        <strong><?php echo $titoloCollegato; ?></strong>
                     </p>
                     <small><?php echo $items2[0]->introtext; ?></small>
                 </div>
@@ -154,9 +173,5 @@ $items2 = $db2->loadObjectList();
     </div>
 </div>
 
-
-
-
 <?php } ?>
 </div>
-<?php //echo htmlentities(implode(', ', $texts)); ?>

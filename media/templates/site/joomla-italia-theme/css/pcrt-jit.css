@@ -295,6 +295,19 @@ article{
     margin: 0 8px 0 0;
 }
 
+/* Schede delle persone: campo SQL che legge i contatti di Joomla (issue #18).
+   Foto tonda, oppure l'icona quando il contatto non ha immagine. */
+.card.card-persona .card-body {
+    align-items: center;
+}
+
+.card.card-persona .avatar {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    margin: 0 16px 0 0;
+}
+
 .card.card-icon .card-icon-content p {
     font-size: 1rem;
     margin: 0 0 0 0;
